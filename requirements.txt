@@ -1,0 +1,25 @@
+## CMT Veda AI - requirements
+## Tested target: Windows/Linux, CPU-only (Asus Zenbook 14). Same file works after moving to a GPU cloud box.
+
+# Core
+numpy>=1.26
+pyyaml>=6.0
+python-dotenv>=1.0
+tqdm>=4.66
+requests>=2.31
+
+# Embeddings + vector search (run locally, CPU is fine)
+sentence-transformers>=2.7
+faiss-cpu>=1.8
+
+# Document loaders
+pypdf>=4.2
+python-docx>=1.1
+python-pptx>=0.6.23
+
+# Interfaces
+streamlit>=1.36
+
+# Cloud LLM backends (only needed if llm.backend = "cloud")
+openai>=1.30
+anthropic>=0.34

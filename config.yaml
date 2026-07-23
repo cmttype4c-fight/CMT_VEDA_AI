@@ -1,0 +1,62 @@
+# =========================================================
+#  CMT Veda AI - configuration
+#  Edit this file to change behaviour without touching code.
+# =========================================================
+
+paths:
+  docs_dir: "docs"      # put your PDFs / DOCX / TXT / PPTX here
+  data_dir: "data"      # FAISS index + metadata get stored here
+
+embedding:
+  # Small, CPU-friendly, good quality. Runs fine on the Zenbook.
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"          # change to "cuda" once you move to a GPU box
+  batch_size: 64          # your 32GB RAM easily handles bigger embedding batches
+
+chunking:
+  chunk_size_words: 300   # ~ words per chunk
+  overlap_words: 60        # overlap between consecutive chunks
+
+retrieval:
+  top_k: 3                 # how many chunks to pull per question
+  min_score: 0.15           # cosine similarity floor (0-1). Below this = "not found"
+
+masking:
+  style: "hash"             # "hash" -> SRC-7f3a2b1c.pdf | "partial" -> Fi***rt.pdf
+  salt: "cmt-veda-change-this-salt"   # change this to any private string
+
+llm:
+  backend: "ollama"
+  max_tokens:
+    short: 220
+    medium: 550
+    long: 1100
+  # "ollama" -> fully local, free, good for the Zenbook while you're offline
+  # "cloud"  -> OpenAI / Anthropic API, needs a key, better quality
+
+
+  ollama:
+    base_url: "http://localhost:11434"
+    # With 32GB RAM + Ultra 9 you can comfortably run a bigger/better model than
+    # the usual 8B default. qwen2.5:14b gives noticeably better answer quality
+    # than 8B models while still fitting easily (~9-10GB RAM at q4 quantization).
+    model: "qwen3:8b"          # pull with: ollama pull qwen3.1:8b
+    # Other options that fit your machine, roughly best quality -> fastest:
+    #   "qwen2.5:32b"     -> best quality, ~20GB RAM, noticeably slower on CPU
+    #   "llama3.1:8b"     -> faster, still solid, good if you want snappier replies
+    #   "llama3.2:3b"     -> fastest, use only if you want near-instant answers
+
+  cloud:
+    provider: "anthropic"          # "openai" | "anthropic"
+    openai:
+      model: "gpt-4o-mini"
+    anthropic:
+      model: "claude-sonnet-4-6"
+
+  # Answer-length presets (roughly controls max output tokens + prompt instruction)
+  max_tokens:
+    short: 220
+    medium: 550
+    long: 1100
+
+  temperature: 0.2
